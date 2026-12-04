@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05060f">
+<meta name="description" content="Jerry Ochilo — IT student exploring AI automation, web development and cybersecurity.">
+<title>Jerry Ochilo — Digital Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --frost:#e6ebef; --panel:#f6f8fa; --ink:#0f1a2b; --ink2:#1c2b44; --muted:#556072;
+  --line:#c9d2dc; --red:#e5392f; --teal:#2fd3b4; --max:1120px;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--frost);color:var(--ink);font-family:var(--body);line-height:1.6}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.shell{width:min(var(--max),calc(100% - 40px));margin:auto}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:800;letter-spacing:-.035em;line-height:1}
+p{margin:0 0 1em}
+
+/* nav */
+.top{position:sticky;top:0;z-index:10;background:rgba(230,235,239,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.04em}
+.brand i{color:var(--red);font-style:normal}
+.links{display:flex;gap:26px;font-weight:500;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:.92rem;border:2px solid var(--ink);transition:background .2s,border-color .2s}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* hero */
+.hero{padding:64px 0 90px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+h1{font-size:clamp(3.3rem,8vw,6.8rem);line-height:.92;letter-spacing:-.05em}
+.lead{max-width:30em;margin:26px 0 30px;font-size:1.12rem;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* chat */
+.phone{background:var(--ink);color:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(15,26,43,.7);display:flex;flex-direction:column;height:520px}
+.phead{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--ink2)}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.phead b{display:block;line-height:1.2}
+.phead small{color:#9fb0c8;font-size:.78rem;display:flex;align-items:center;gap:6px}
+.phead small:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:.93rem;line-height:1.5;animation:pop .25s ease-out both}
+.msg.bot{background:var(--ink2);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--red);border-bottom-right-radius:4px;align-self:flex-end;font-weight:500}
+.msg a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.msg ul{margin:6px 0 0;padding-left:18px}
+.msg b{font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.dots{display:flex;gap:5px;padding:14px}
+.dots span{width:7px;height:7px;border-radius:50%;background:#9fb0c8;animation:blink 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0}
+.cmds button{border:1px solid #3a4c6b;background:transparent;color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.86rem;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s}
+.cmds button:hover{background:var(--red);border-color:var(--red)}
+.send{display:flex;gap:8px;padding:12px 18px 18px}
+.send input{flex:1;min-width:0;background:var(--ink2);border:1px solid transparent;border-radius:999px;padding:10px 16px;color:#fff;font:inherit;font-size:.9rem}
+.send input::placeholder{color:#7f92ad}
+.send button{border:0;border-radius:50%;width:42px;height:42px;background:var(--teal);color:var(--ink);font-weight:800;cursor:pointer}
+
+/* sections */
+section{padding:84px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(2.2rem,5vw,3.9rem);max-width:12em}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.split p{color:var(--muted);font-size:1.05rem;max-width:34em}
+.facts{margin-top:28px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-weight:700}
+.facts span{color:var(--muted);font-weight:500;text-align:right}
+
+.stack{margin-top:44px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+.row h3{font-size:1.3rem}
+.row p{margin:0;color:var(--muted);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem}
+.sub{margin:44px 0 0;font-size:1rem;font-family:var(--body);letter-spacing:0;font-weight:700;color:var(--muted)}
+.row.explore h3:after{content:"exploring";margin-left:10px;font:700 .72rem var(--body);color:var(--red);vertical-align:middle}
+
+.feature{margin-top:44px;display:grid;grid-template-columns:.8fr 1.2fr;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.fvis{background:var(--ink);display:grid;place-items:center;min-height:280px;position:relative}
+.fvis svg{width:120px;height:120px;transform:rotate(-8deg)}
+.fvis:before,.fvis:after{content:"";position:absolute;border:1px solid #2c3d5a;border-radius:50%}
+.fvis:before{width:230px;height:230px}.fvis:after{width:330px;height:330px}
+.fcopy{padding:40px}
+.fcopy h3{font-size:2.4rem;margin-bottom:14px}
+.fcopy p{color:var(--muted);max-width:32em}
+.fcopy .chips{margin:18px 0 26px}
+.next{margin-top:16px;border:2px dashed var(--line);border-radius:20px;padding:22px 26px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.next p{margin:4px 0 0;color:var(--muted)}
+.tag{color:var(--red);font-weight:700;font-size:.85rem;white-space:nowrap}
+
+.contact a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .25s,color .2s}
+.contact a:first-child{border-top:2px solid var(--ink)}
+.contact a:hover{padding-left:14px;color:var(--red)}
+.contact small{color:var(--muted);font-weight:500;font-size:.95rem;min-width:100px}
+.contact strong{font-family:var(--display);font-size:clamp(1.2rem,3.4vw,2rem);letter-spacing:-.03em;overflow-wrap:anywhere;text-align:right}
+.cwrap{margin-top:40px}
+
+footer{background:var(--ink);color:#fff;padding:40px 0}
+.fin{display:flex;justify-content:space-between;gap:24px;align-items:center}
+.fin b{font-family:var(--display);font-size:1.4rem;letter-spacing:-.04em}
+.fin b i{color:var(--red);font-style:normal}
+.fin p{margin:6px 0 0;color:#9fb0c8;font-size:.85rem}
+.fin small{color:#9fb0c8;text-align:right}
+
+/* loader */
+#ld{position:fixed;inset:0;z-index:99;background:var(--ink);color:#fff;transition:opacity .6s}
+#ld{animation:ldout .6s 3.4s forwards}
+@keyframes ldout{to{opacity:0;visibility:hidden}}
+#ld.off{opacity:0;pointer-events:none}
+.ld-t{position:absolute;left:28px;top:24px;font-size:.85rem;color:#9fb0c8}
+.ld-w{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(2.4rem,8vw,5rem) var(--display);letter-spacing:-.04em;opacity:.85}
+.ld-w span{animation:pop .4s ease-out both}
+.ld-c{position:absolute;right:28px;bottom:36px;font:800 clamp(4rem,12vw,9rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.ld-b{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red);transform:scaleX(0);transform-origin:left}
+
+/* start a project */
+#start{position:relative;padding:0;border:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;color:#fff;overflow:hidden;background:none}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.bgv.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.1) 70%),linear-gradient(0deg,rgba(20,10,0,.38),transparent 45%)}
+.sgrid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:56px 0}
+.spitch h2{color:#fff;max-width:9em}
+.spitch p{margin-top:22px;max-width:28em;font-size:1.12rem;color:rgba(255,255,255,.9)}
+.scard{background:#fefefe;color:var(--ink);border-radius:20px;padding:34px;display:grid;gap:16px}
+.scard h3{font-size:1.9rem}
+.scard>p{margin:0;color:#5f636b}
+.scard label{display:grid;gap:7px;font-weight:700;font-size:.9rem}
+.scard input,.scard select,.scard textarea{font:inherit;font-weight:400;width:100%;padding:13px 14px;border:1px solid #e2e4e7;border-radius:10px;background:#fff;color:var(--ink)}
+.scard textarea{min-height:110px;resize:vertical}
+.scard :is(input,select,textarea):focus{outline:2px solid #f59a08;border-color:#f59a08}
+.go{border:0;border-radius:999px;background:#161515;color:#f59a08;font:700 1rem var(--body);padding:17px;cursor:pointer;transition:box-shadow .2s}
+.go:hover{box-shadow:0 10px 24px -8px rgba(0,0,0,.55)}
+.note{margin:0;color:#898d94;font-size:.85rem;text-align:center}
+
+/* marquee */
+.mq{background:var(--ink);color:#fff;overflow:hidden;padding:26px 0;border-bottom:1px solid #2c3d5a}
+.mqt{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mqt span{font:800 clamp(2rem,6vw,4.5rem) var(--display);letter-spacing:-.04em;white-space:nowrap;padding-right:.5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr;gap:30px}.spitch h2{max-width:none}}
+@media(max-width:620px){.scard{padding:24px}}
+/* dark theme over the nebula video */
+:root{--ink:#f2f0fa;--muted:#a9b0c6;--line:rgba(255,255,255,.16);--panel:rgba(255,255,255,.06)}
+body{color:var(--ink);background:#05060f}
+.pagebg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1s}
+.pagebg.on{opacity:1}
+.scrim{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,6,15,.05),rgba(5,6,15,.3))}
+.top{background:rgba(5,6,15,.5)}
+.btn{background:var(--ink);color:#0b0c1a;border-color:var(--ink)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:#0b0c1a}
+.phone{background:rgba(10,12,28,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -26px rgba(0,0,0,.8)}
+.feature,.chip,.next{backdrop-filter:blur(8px)}
+.fvis{background:rgba(5,6,15,.55)}
+.chip{color:var(--ink)}
+.scard{color:#0f1a2b}.scard input,.scard select,.scard textarea{color:#0f1a2b}
+.scard>p,.scard label{color:#0f1a2b}.scard>p{color:#5f636b}
+#ld{background:#05060f}
+.mq{background:rgba(5,6,15,.6);backdrop-filter:blur(8px)}
+footer{background:rgba(5,6,15,.82)}
+@media(max-width:860px){
+  .hero,.split,.feature{grid-template-columns:1fr}
+  .hero{gap:44px;padding-top:44px}
+  .split{gap:30px}
+  .row{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:620px){
+  .links{display:none}
+  .phone{height:500px}
+  .fcopy{padding:28px}
+  .next,.fin{flex-direction:column;align-items:flex-start}
+  .fin small{text-align:left}
+  .contact a{flex-direction:column;gap:4px}
+  .contact strong{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<canvas class="pagebg" id="bg" aria-hidden="true"></canvas><div class="scrim"></div>
+<div id="ld" aria-hidden="true"><span class="ld-t">Jerry Ochilo, portfolio</span><div class="ld-w"><span id="ldw">Design</span></div><div class="ld-c" id="ldc">000</div><div class="ld-b" id="ldb"></div></div>
+<header class="top">
+  <div class="shell nav">
+    <a class="brand" href="#top" aria-label="Jerry Ochilo home">J<i>.</i>Ochilo</a>
+    <nav class="links" aria-label="Main">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#start">Start a project</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#start">Start a project</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="shell hero">
+    <div>
+      <h1>Building what's next.</h1>
+      <p class="lead">I'm Jerry Ochilo, an IT student exploring AI automation, web development and cybersecurity. I turn curiosity into code and ideas into useful digital experiences.</p>
+      <div class="acts">
+        <a class="btn" href="#projects">See my work</a>
+        <a class="btn ghost" href="#about">About me</a>
+      </div>
+    </div>
+
+    <div class="phone" aria-label="Chat with Lucre Bot, a demo that answers questions about Jerry">
+      <div class="phead"><div class="ava">L</div><div><b>Lucre Bot</b><small>online · built by Jerry</small></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="cmds" id="cmds">
+        <button data-c="about">/about</button><button data-c="skills">/skills</button><button data-c="projects">/projects</button><button data-c="contact">/contact</button>
+      </div>
+      <form class="send" id="form" autocomplete="off">
+        <input id="inp" aria-label="Type a command" placeholder="Type a command, e.g. /skills">
+        <button aria-label="Send">↑</button>
+      </form>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="shell split">
+      <h2>Curious by nature, technical by interest.</h2>
+      <div>
+        <p>I'm an IT student with a strong interest in how technology can solve problems, simplify tasks and create better digital experiences.</p>
+        <p>I learn by experimenting: writing code, trying new tools and building practical things. Right now I'm strengthening my foundations in programming and web technologies while exploring AI-powered automation, Linux and cybersecurity concepts.</p>
+        <div class="facts">
+          <div>Interested in <span>AI, web, cybersecurity</span></div>
+          <div>How I learn <span>Experiment, troubleshoot, build</span></div>
+          <div>Current mindset <span>Learn, build, improve</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="shell">
+      <h2>My technical toolkit.</h2>
+      <p class="sub">Worked with</p>
+      <div class="stack" style="margin-top:14px">
+        <div class="row"><h3>Web development</h3><div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span></div></div>
+        <div class="row"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C</span></div></div>
+        <div class="row"><h3>Dev tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Linux</span></div></div>
+      </div>
+      <p class="sub">Exploring now</p>
+      <div class="stack" style="margin-top:14px">
+        <div class="row explore"><h3>AI &amp; automation</h3><p>Using intelligent tools and automated workflows to make everyday tasks easier.</p></div>
+        <div class="row explore"><h3>Cybersecurity</h3><p>Building knowledge around digital security, systems and safer technology use.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="shell">
+      <h2>Ideas into action.</h2>
+      <article class="feature">
+        <div class="fvis" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e5392f" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M21 3 3 10.5l6.5 2.5L12 20l2.5-5.5L21 3Z"/><path d="m9.5 13 11.5-10"/></svg>
+        </div>
+        <div class="fcopy">
+          <h3>Lucre Bot</h3>
+          <p>A multifunctional Telegram bot developed and automated by me. It explores how bot-based automation can bring different tasks and interactions together in one place.</p>
+          <div class="chips"><span class="chip">Telegram</span><span class="chip">Bot development</span><span class="chip">Automation</span></div>
+          <a class="btn" href="https://github.com/Simplymcbluey" target="_blank" rel="noopener noreferrer">View GitHub profile</a>
+        </div>
+      </article>
+      <div class="next">
+        <div><strong>Next project</strong><p>Another project is in development. Details will be shared when it's ready.</p></div>
+        <span class="tag">In progress</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+        <div class="shell sgrid">
+      <div class="spitch">
+        <h2>Tell me what you want to build.</h2>
+        <p>Share a few details about your project. Your message goes straight to my WhatsApp and I'll reply with next steps.</p>
+      </div>
+      <form class="scard" id="req">
+        <h3>Start a project</h3>
+        <p>Fill this in and tap send.</p>
+        <label>Your name<input name="name" required placeholder="Input your name" autocomplete="name"></label>
+        <label>Phone or email<input name="contact" required placeholder="Input your phone or email" autocomplete="email"></label>
+        <label>Type of website<select name="type" required>
+          <option value="">Choose one</option><option>Portfolio</option><option>Business website</option><option>Online store</option><option>Landing page</option><option>Web app</option><option>Telegram bot or automation</option><option>Something else</option>
+        </select></label>
+        <label>What do you need?<textarea name="desc" required placeholder="Describe your idea, pages you want, deadline..."></textarea></label>
+        <button class="go" type="submit">Send on WhatsApp</button>
+        <p class="note" id="rnote">Opens WhatsApp with your message ready to send.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="shell">
+      <h2>Have an idea? Let's connect.</h2>
+      <div class="contact cwrap">
+        <a href="mailto:jerryochilo2@gmail.com"><small>Email</small><strong>jerryochilo2@gmail.com</strong></a>
+        <a href="https://github.com/Simplymcbluey" target="_blank" rel="noopener noreferrer"><small>GitHub</small><strong>Simplymcbluey</strong></a>
+        <a href="https://instagram.com/jerry.tech.cyber" target="_blank" rel="noopener noreferrer"><small>Instagram</small><strong>@jerry.tech.cyber</strong></a>
+        <a href="https://wa.me/254794902915" target="_blank" rel="noopener noreferrer"><small>WhatsApp</small><strong>0794 902 915</strong></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="mq" aria-hidden="true"><div class="mqt"><span>Building ideas • Automating possibilities • Exploring technology •</span><span>Building ideas • Automating possibilities • Exploring technology •</span></div></div>
+
+<footer>
+  <div class="shell fin">
+    <div><b>Lucre Digital <i>Labs.</i></b><p>Building ideas. Automating possibilities. Exploring technology.</p></div>
+    <small>© <span id="yr"></span> Lucre Digital Labs</small>
+  </div>
+</footer>
+
+<script>
+const log=document.getElementById('log'),cmds=document.getElementById('cmds'),form=document.getElementById('form'),inp=document.getElementById('inp');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+const R={
+  start:"Hi, I'm <b>Lucre Bot</b>, Jerry's portfolio assistant. Tap a command below to see more.",
+  about:"<b>Jerry Ochilo</b> is an IT student who likes turning ideas into useful digital experiences. He learns by experimenting, troubleshooting and building.",
+  skills:"<b>Worked with</b><ul><li>HTML5, CSS3, JavaScript</li><li>Python, Java, C</li><li>Git, GitHub, Linux</li></ul><br><b>Exploring</b><ul><li>AI &amp; automation</li><li>Cybersecurity</li></ul>",
+  projects:"<b>Lucre Bot</b> is a multifunctional Telegram bot Jerry built and automated. That's me! Another project is in progress. <a href='#projects'>Read more</a>",
+  contact:"Reach Jerry here:<ul><li><a href='mailto:jerryochilo2@gmail.com'>Email</a></li><li><a href='https://github.com/Simplymcbluey' target='_blank' rel='noopener noreferrer'>GitHub</a></li><li><a href='https://instagram.com/jerry.tech.cyber' target='_blank' rel='noopener noreferrer'>Instagram</a></li><li><a href='https://wa.me/254794902915' target='_blank' rel='noopener noreferrer'>WhatsApp</a></li></ul>",
+  help:"I know these commands: /about, /skills, /projects and /contact.",
+  unknown:"I don't know that one yet. Try /about, /skills, /projects or /contact."
+};
+let busy=false;
+function add(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+async function bot(key){
+  const t=add('bot','<div class="dots" style="padding:4px 2px"><span></span><span></span><span></span></div>');
+  await wait(750);
+  t.innerHTML=R[key];t.style.animation='none';log.scrollTop=log.scrollHeight;
+}
+async function ask(raw){
+  if(busy)return;
+  const c=raw.trim().replace(/^\//,'').toLowerCase();
+  if(!c)return;
+  busy=true;
+  add('me','/'+c);
+  await bot(R[c]&&c!=='start'?c:(c==='start'?'start':'unknown'));
+  busy=false;
+}
+cmds.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.dataset.c)});
+form.addEventListener('submit',e=>{e.preventDefault();ask(inp.value);inp.value=''});
+(async()=>{busy=true;await wait(3300);await bot('start');busy=false})();
+document.getElementById('yr').textContent=new Date().getFullYear();
+/* loader */
+const ld=document.getElementById('ld');
+if(still){ld.remove()}else{
+  document.body.style.overflow='hidden';
+  const words=['Design','Create','Inspire'],ldw=document.getElementById('ldw'),ldc=document.getElementById('ldc'),ldb=document.getElementById('ldb');
+  let wi=0;const wt=setInterval(()=>{wi=(wi+1)%3;ldw.textContent=words[wi];ldw.style.animation='none';ldw.offsetWidth;ldw.style.animation=''},900);
+  const t0=performance.now();
+  (function tick(now){const p=Math.min(1,(now-t0)/2700);ldc.textContent=String(Math.round(p*100)).padStart(3,'0');ldb.style.transform='scaleX('+p+')';
+    if(p<1)requestAnimationFrame(tick);else setTimeout(()=>{clearInterval(wt);ld.classList.add('off');document.body.style.overflow='';setTimeout(()=>ld.remove(),700)},400)})(t0);
+}
+/* living 3D background: stars flying through a drifting nebula */
+const bg=document.getElementById('bg'),cx=bg.getContext('2d');
+let W,H,dpr,mx=0,my=0,tx=0,ty=0;
+const pal=['255,179,71','138,107,255','74,163,255','255,255,255'];
+const stars=[];
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;bg.width=W*dpr;bg.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=W<700?260:520;while(stars.length<n)stars.push({x:(Math.random()-.5)*2400,y:(Math.random()-.5)*2400,z:Math.random()*1000,c:pal[Math.random()*4|0]});stars.length=n}
+const blobs=[['138,107,255',.55,.35,.5],['255,150,50',.7,.6,.42],['60,130,255',.3,.75,.45],['200,80,160',.85,.25,.35]];
+function frame(t){
+  mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+  cx.globalCompositeOperation='source-over';cx.fillStyle='#05060f';cx.fillRect(0,0,W,H);
+  cx.globalCompositeOperation='lighter';
+  blobs.forEach((b,i)=>{const px=(b[1]+Math.sin(t/9000+i*1.7)*.12-mx*.04)*W,py=(b[2]+Math.cos(t/11000+i*2.3)*.1-my*.04)*H,r=b[3]*Math.max(W,H);
+    const g=cx.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba('+b[0]+',.34)');g.addColorStop(1,'rgba('+b[0]+',0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)});
+  const f=Math.min(W,H)*.9;
+  for(const s of stars){
+    const z0=s.z;s.z-=1.6;if(s.z<=1){s.x=(Math.random()-.5)*2400;s.y=(Math.random()-.5)*2400;s.z=1000;continue}
+    const k0=f/(z0+60),k1=f/(s.z+60),ox=mx*120,oy=my*120;
+    const x0=W/2+(s.x-ox)*k0*.5,y0=H/2+(s.y-oy)*k0*.5,x1=W/2+(s.x-ox)*k1*.5,y1=H/2+(s.y-oy)*k1*.5;
+    const a=Math.min(1,(1000-s.z)/500)*.9;
+    cx.strokeStyle='rgba('+s.c+','+a+')';cx.lineWidth=Math.max(.9,k1*2.2);cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke()}
+  if(!still)requestAnimationFrame(frame)
+}
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1});
+bg.classList.add('on');requestAnimationFrame(frame);
+/* send request to WhatsApp */
+document.getElementById('req').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,d=new FormData(f);
+  const msg="Hi Jerry, I'd like a website built.\n\nName: "+d.get('name').trim()+"\nContact: "+d.get('contact').trim()+"\nType of website: "+d.get('type')+"\nDetails: "+d.get('desc').trim();
+  const url='https://wa.me/254794902915?text='+encodeURIComponent(msg);
+  const l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener noreferrer';document.body.appendChild(l);l.click();l.remove();
+  document.getElementById('rnote').innerHTML='Opening WhatsApp... <a href="'+url+'" target="_blank" rel="noopener noreferrer" style="color:#f59a08;font-weight:700">Tap here if WhatsApp did not open</a>';
+});
+</script>
+</body>
+</html>
