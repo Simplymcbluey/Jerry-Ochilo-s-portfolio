@@ -77,7 +77,7 @@ h2{font-size:clamp(2.2rem,5vw,3.9rem);max-width:12em}
 .about-grid{display:grid;grid-template-columns:minmax(240px,.78fr) minmax(0,1.22fr);gap:clamp(32px,6vw,76px);align-items:center}
 .about-photo{position:relative;max-width:390px;margin:0 auto;width:100%;padding:10px;border:1px solid rgba(116,174,255,.42);border-radius:30px;background:linear-gradient(145deg,rgba(94,157,255,.18),rgba(255,255,255,.025));box-shadow:0 24px 70px -34px rgba(63,133,255,.65),inset 0 0 28px rgba(91,157,255,.08)}
 .about-photo:before{content:"";position:absolute;inset:-7px;border:1px solid rgba(72,151,255,.2);border-radius:36px;pointer-events:none}
-.about-photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 38%;border-radius:22px}
+.about-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 38%;border-radius:28px;clip-path:inset(0 round 28px)}
 .about-copy h2{margin-bottom:24px}
 .about-copy p{max-width:40em}
 .about-kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:18px;color:#83baff;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
