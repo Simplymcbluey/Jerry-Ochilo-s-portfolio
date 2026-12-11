@@ -74,6 +74,14 @@ h1{font-size:clamp(3.3rem,8vw,6.8rem);line-height:.92;letter-spacing:-.05em}
 section{padding:84px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(2.2rem,5vw,3.9rem);max-width:12em}
 .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.about-grid{display:grid;grid-template-columns:minmax(240px,.78fr) minmax(0,1.22fr);gap:clamp(32px,6vw,76px);align-items:center}
+.about-photo{position:relative;max-width:390px;margin:0 auto;width:100%;padding:10px;border:1px solid rgba(116,174,255,.42);border-radius:30px;background:linear-gradient(145deg,rgba(94,157,255,.18),rgba(255,255,255,.025));box-shadow:0 24px 70px -34px rgba(63,133,255,.65),inset 0 0 28px rgba(91,157,255,.08)}
+.about-photo:before{content:"";position:absolute;inset:-7px;border:1px solid rgba(72,151,255,.2);border-radius:36px;pointer-events:none}
+.about-photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 38%;border-radius:22px}
+.about-copy h2{margin-bottom:24px}
+.about-copy p{max-width:40em}
+.about-kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:18px;color:#83baff;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.about-kicker:before{content:"";width:24px;height:1px;background:var(--teal)}
 .split p{color:var(--muted);font-size:1.05rem;max-width:34em}
 .facts{margin-top:28px;border-top:1px solid var(--line)}
 .facts div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-weight:700}
@@ -174,6 +182,9 @@ body{color:var(--ink);background:#05060f}
 footer{background:rgba(5,6,15,.82)}
 @media(max-width:860px){
   .hero,.split,.feature{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .about-photo{max-width:340px}
+  .about-copy h2{max-width:14em}
   .hero{gap:44px;padding-top:44px}
   .split{gap:30px}
   .row{grid-template-columns:1fr;gap:10px}
@@ -230,9 +241,13 @@ footer{background:rgba(5,6,15,.82)}
   </div>
 
   <section id="about">
-    <div class="shell split">
-      <h2>Curious by nature, technical by interest.</h2>
-      <div>
+    <div class="shell about-grid">
+      <div class="about-photo">
+        <img src="assets/jerry-ochilo.jpg" alt="Portrait of Jerry Ochilo in a black blazer" loading="lazy" decoding="async">
+      </div>
+      <div class="about-copy">
+        <span class="about-kicker">A little about me</span>
+        <h2>Curious by nature, technical by interest.</h2>
         <p>I'm an IT student with a strong interest in how technology can solve problems, simplify tasks and create better digital experiences.</p>
         <p>I learn by experimenting: writing code, trying new tools and building practical things. Right now I'm strengthening my foundations in programming and web technologies while exploring AI-powered automation, Linux and cybersecurity concepts.</p>
         <div class="facts">
